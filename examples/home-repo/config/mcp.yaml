@@ -1,0 +1,10 @@
+# MCP servers (optional, not wired by default).
+# To give an agent MCP tools, add an MCPTools entry in its tools builder, e.g.
+#   from agno.tools.mcp import MCPTools
+#   MCPTools(transport="streamable-http", url=cfg["url"])
+# and read the URL from this file. Keep credentials in env vars, never here.
+servers: {}
+#  azure-devops:
+#    transport: stdio
+#    command: npx
+#    args: ["-y", "@azure-devops/mcp", "contoso"]

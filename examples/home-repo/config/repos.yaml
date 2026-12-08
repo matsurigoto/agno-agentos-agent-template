@@ -1,0 +1,30 @@
+# Azure DevOps repositories the agents may work on.
+# organization_url can be overridden by the ADO_ORG_URL env var.
+organization_url: https://dev.azure.com/contoso
+
+repos:
+  wiki:
+    kind: wiki
+    project: Knowledge
+    repository: company-wiki
+    default_branch: main
+    description: Karpathy-style LLM wiki (raw/ sources + wiki/ pages)
+
+  backend:
+    kind: code
+    project: Platform
+    repository: backend-service
+    default_branch: main
+    language: python
+    setup_command: "pip install -e .[dev]"
+    test_command: "pytest -q"
+    lint_command: "ruff check ."
+    description: Sample Python backend service
+
+  # Optional: "url" overrides the generated clone URL (useful for tests or mirrors).
+  # sandbox:
+  #   kind: code
+  #   project: Sandbox
+  #   repository: playground
+  #   default_branch: main
+  #   url: https://dev.azure.com/contoso/Sandbox/_git/playground

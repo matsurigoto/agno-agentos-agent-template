@@ -1,0 +1,40 @@
+[project]
+name = "agno-agentos-agent-template"
+version = "0.1.0"
+description = "Company Agno AgentOS agent templates: LLM Wiki, Coding and Test agents driven by a home repo on Azure DevOps."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "agno>=3.3,<4",
+    "fastapi[standard]",
+    "uvicorn",
+    "sqlalchemy[asyncio]",
+    "psycopg[binary]",
+    "pgvector",
+    "openai",
+    "anthropic",
+    "httpx",
+    "pyyaml",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8",
+    "ruff>=0.6",
+]
+
+[tool.uv]
+package = false
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+extend-exclude = ["templates"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+ignore = ["B008"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

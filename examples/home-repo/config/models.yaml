@@ -1,0 +1,41 @@
+# Model profiles. Secrets are NEVER stored here: use *_env to reference environment variables.
+#
+# provider:
+#   openai_like   - any OpenAI-compatible endpoint (self-hosted vLLM / Ollama / LiteLLM gateway / OpenAI)
+#   openai        - OpenAI (api.openai.com)
+#   azure_openai  - Azure OpenAI (deployment = Azure deployment name)
+#   anthropic     - Anthropic Claude
+default: default
+
+models:
+  default:
+    provider: openai_like
+    id: gpt-4.1
+    base_url_env: LLM_BASE_URL
+    api_key_env: LLM_API_KEY
+
+  coder:
+    provider: openai_like
+    id: gpt-4.1
+    base_url_env: LLM_BASE_URL
+    api_key_env: LLM_API_KEY
+
+  azure:
+    provider: azure_openai
+    id: gpt-4.1
+    deployment: gpt-4.1
+    endpoint_env: AZURE_OPENAI_ENDPOINT
+    api_key_env: AZURE_OPENAI_API_KEY
+    api_version: "2024-10-21"
+
+  claude:
+    provider: anthropic
+    id: claude-sonnet-4-5
+    api_key_env: ANTHROPIC_API_KEY
+
+embedder:
+  # OpenAI-compatible embeddings endpoint. Changing dimensions requires re-creating the wiki_pages table.
+  id: text-embedding-3-small
+  dimensions: 1536
+  base_url_env: EMBEDDER_BASE_URL
+  api_key_env: EMBEDDER_API_KEY

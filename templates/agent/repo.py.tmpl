@@ -1,0 +1,35 @@
+"""{display_name}.
+
+{description}
+
+Repo-bound agent: every chat session gets its own workspace; the agent clones one of
+the repos listed for it in the home repo (config/agents.yaml -> repos) into it.
+"""
+
+from pathlib import Path
+from typing import Any
+
+from agno.agent import Agent
+
+from core.agent_factory import build_agent, coding_tools
+from tools.azure_devops import AzureDevOpsTools
+
+AGENT_NAME = "{name}"
+
+
+def build_tools(workspace: Path, cfg: dict[str, Any]) -> list:
+    return [
+        AzureDevOpsTools(workspace, allowed_repos=cfg.get("repos"), enable_write={write}),
+        coding_tools(workspace, write={write}, shell={shell}),
+    ]
+
+
+def get_agent(workspace_owner: str | None = None) -> Agent:
+    return build_agent(
+        AGENT_NAME,
+        agent_id="{name}" if workspace_owner is None else f"{name}-{{workspace_owner}}",
+        display_name="{display_name}",
+        description="{description}",
+        tools_builder=build_tools,
+        workspace_owner=workspace_owner,
+    )

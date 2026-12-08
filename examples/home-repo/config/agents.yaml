@@ -1,0 +1,49 @@
+# Agent definitions. The key must match agents/<key>/AGENTS.md and the AGENT_NAME in the Python module.
+#   model:   profile in config/models.yaml (omit = default)
+#   skills:  folders under skills/ (reloadable at runtime)
+#   repos:   aliases in config/repos.yaml this agent may clone / write to
+agents:
+  wiki-ingest:
+    display_name: Wiki Ingest
+    description: Adds new knowledge as raw sources to the wiki repo and opens a PR.
+    model: default
+    skills: [wiki-ingest, ado-pull-request]
+    repos: [wiki]
+
+  wiki-compiler:
+    display_name: Wiki Compiler
+    description: Compiles raw sources into wiki pages (used by the wiki-compile workflow).
+    model: default
+    skills: [wiki-compile]
+    repos: [wiki]
+    tool_call_limit: 150
+
+  wiki-linter:
+    display_name: Wiki Linter
+    description: Health-checks the wiki (links, orphans, contradictions) inside the wiki-compile workflow.
+    model: default
+    skills: [wiki-lint]
+    repos: [wiki]
+    tool_call_limit: 100
+
+  wiki-query:
+    display_name: Wiki Query
+    description: Answers questions from the company wiki with citations.
+    model: default
+    skills: [wiki-query]
+
+  coding:
+    display_name: Coding Agent
+    description: Implements changes in an Azure DevOps code repo and opens a draft PR.
+    model: coder
+    skills: [code-change, code-review, test-runner, ado-pull-request]
+    repos: [backend]
+    tool_call_limit: 200
+
+  tester:
+    display_name: Test Agent
+    description: Runs and analyses tests for a repo or PR and reports on the PR.
+    model: coder
+    skills: [test-runner, ado-pull-request]
+    repos: [backend]
+    tool_call_limit: 120

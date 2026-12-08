@@ -1,0 +1,20 @@
+"""{display_name}.
+
+{description}
+"""
+
+from agno.agent import Agent
+
+from core.agent_factory import build_agent
+
+AGENT_NAME = "{name}"
+
+
+def get_agent() -> Agent:
+    return build_agent(
+        AGENT_NAME,
+        agent_id="{name}",
+        display_name="{display_name}",
+        description="{description}",
+        # static_tools=[...],  # tools that do not need a repo workspace, e.g. MCPTools, DuckDuckGoTools
+    )

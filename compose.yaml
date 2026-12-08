@@ -1,0 +1,37 @@
+services:
+  pgvector:
+    image: agnohq/pgvector:16
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${DB_USER:-ai}
+      POSTGRES_PASSWORD: ${DB_PASS:-ai}
+      POSTGRES_DB: ${DB_DATABASE:-ai}
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  agentos:
+    build: .
+    image: company-agentos:local
+    restart: unless-stopped
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      DB_HOST: pgvector
+      DB_PORT: 5432
+      WAIT_FOR_DB: "true"
+      # Local dev: use the sample home repo baked into the image when HOME_REPO_URL is empty.
+      HOME_REPO_LOCAL_PATH: /app/examples/home-repo
+      UVICORN_EXTRA_ARGS: ${UVICORN_EXTRA_ARGS:-}
+    ports:
+      - "8000:8000"
+    volumes:
+      - agentdata:/data
+    depends_on:
+      - pgvector
+
+volumes:
+  pgdata:
+  agentdata:
